@@ -1,0 +1,20 @@
+import React from 'react'
+import AppLayout from '../layout/AppLayout';
+
+const ProtectedRoute = () => {
+    const isAuthenticated = true;
+    const loading = true;
+    if (loading) {
+     return <div>Loading...</div>;
+    }
+
+    return isAuthenticated ? (
+     <AppLayout>
+      <Outlet />
+     </AppLayout>
+    ) : (
+     <Navigate to="/login" replace />
+    );
+}
+
+export default ProtectedRoute
